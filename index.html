@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Joshua Morila – Aspiring Cybersecurity Professional</title>
+<meta name="description" content="Eric Joshua Morila is an IT student in the Philippines working toward a career in cybersecurity. Labs, projects and write-ups.">
+<meta property="og:title" content="Eric Joshua Morila – Aspiring Cybersecurity Professional">
+<meta property="og:description" content="Labs, projects and write-ups from an IT student working toward a career in cybersecurity.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛰️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E8F0F4;--ink:#0F2B46;--mid:#4F7396;--signal:#E8541E;--white:#FFFFFF;--grid:rgba(15,43,70,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);line-height:1.6;background-color:var(--paper);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.disp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.02em}
+
+header.top{position:sticky;top:0;z-index:5;background:rgba(232,240,244,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--grid)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:12px}
+.mark{text-decoration:none;font-size:1.1rem}
+nav{display:flex;align-items:center;gap:20px}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:5px}
+.kbtn{font:inherit;font-weight:600;background:var(--ink);color:var(--white);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+.kbtn:hover{background:var(--signal)}
+
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:center;padding:48px 0 64px}
+.me-row{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-size:1.5rem;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.status{background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:.9rem;font-weight:500}
+h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.92;letter-spacing:-.03em}
+.lede{margin-top:22px;font-size:1.15rem;max-width:40ch}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.socials a,.btn{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:600;text-decoration:none;background:var(--white);font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.socials a:hover,.btn:hover{background:var(--ink);color:var(--white)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px}
+.stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:2.4rem;line-height:1;font-weight:800}
+.stats span{font-size:.9rem;color:var(--mid)}
+
+.cipher{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:22px}
+.cipher h2{font-size:1.4rem;margin-bottom:4px}
+.cipher p.hint{color:var(--mid);font-size:.92rem;margin-bottom:14px}
+.cipher output{display:block;min-height:76px;background:var(--ink);color:var(--white);border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.15rem;word-break:break-word}
+.cipher label{display:flex;justify-content:space-between;margin-top:16px;font-weight:600}
+.cipher input[type=range]{width:100%;accent-color:var(--signal);margin-top:6px}
+#win{color:var(--signal);font-weight:600;min-height:1.6em;margin-top:8px}
+
+section{padding:0 0 76px}
+.sec{font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+.sub{color:var(--mid);margin-bottom:26px;max-width:56ch}
+
+.proj{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:stretch}
+.map{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:12px}
+.map svg{display:block;width:100%;height:auto}
+.map .cap{font-size:.85rem;color:var(--mid);padding:4px 8px 2px}
+.link{stroke:var(--mid);stroke-width:2;stroke-dasharray:6 6;fill:none}
+@media (prefers-reduced-motion:no-preference){.link{animation:flow 1.6s ease-out both}@keyframes flow{from{stroke-dashoffset:200;opacity:0}to{stroke-dashoffset:0;opacity:1}}}
+.node{cursor:pointer}
+.node .dot{fill:var(--white);stroke:var(--ink);stroke-width:2.5;transition:fill .15s}
+.node text{font-size:13px;font-weight:600;fill:var(--ink);font-family:"IBM Plex Sans",sans-serif}
+.node:hover .dot,.node.on .dot{fill:var(--signal)}
+.node:focus-visible{outline:none}
+.node:focus-visible .dot{stroke:var(--signal);stroke-width:5}
+.me .dot{fill:var(--ink)}
+.me text{fill:var(--white);font-family:"Bricolage Grotesque",sans-serif;font-size:15px;font-weight:800}
+.detail{background:var(--ink);color:var(--white);border-radius:18px;padding:28px}
+.detail h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;line-height:1.05}
+.tag{display:inline-block;margin:12px 0;background:var(--signal);padding:3px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+.detail ul{margin-top:12px;padding-left:1.1rem}.detail li{margin-top:4px}
+
+.path{list-style:none;border-left:3px solid var(--ink);margin-left:8px}
+.path li{position:relative;padding:0 0 22px 28px}
+.path li::before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--white);border:3px solid var(--ink)}
+.path li.now::before{background:var(--signal)}
+.path b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem}
+.path span.when{display:inline-block;margin-left:8px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:600}
+.path p{max-width:60ch}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chips li{background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:500}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;list-style:none}
+.card{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:22px;height:100%}
+.card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;line-height:1.15;margin-bottom:8px}
+.card .pill{display:inline-block;margin-bottom:10px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:600}
+
+.contact{background:var(--signal);color:var(--white);border-radius:18px;padding:44px 32px}
+.contact h2{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1}
+.contact p{margin-top:12px;max-width:48ch}
+.contact ul{list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+.contact a,.contact button{font:inherit;font-weight:600;display:inline-block;background:var(--ink);color:var(--white);padding:10px 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.contact a:hover,.contact button:hover{background:var(--white);color:var(--ink)}
+footer{padding:0 0 40px;font-size:.9rem;color:var(--mid)}
+
+dialog{margin:12vh auto auto;width:min(520px,92vw);border:2px solid var(--ink);border-radius:18px;padding:0;background:var(--white);color:var(--ink)}
+dialog::backdrop{background:rgba(15,43,70,.5)}
+dialog input{width:100%;font:inherit;font-size:1.1rem;padding:18px 20px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);outline:none}
+dialog ul{list-style:none;padding:8px;max-height:50vh;overflow:auto}
+dialog li button{width:100%;text-align:left;font:inherit;padding:10px 14px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--ink)}
+dialog li button:hover,dialog li button:focus-visible{background:var(--ink);color:var(--white);outline:none}
+
+@media (max-width:860px){.hero,.proj{grid-template-columns:1fr}nav a{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark disp" href="#top">Eric Joshua Morila</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a><a href="#path">Path</a><a href="#writeups">Write-ups</a><a href="#contact">Contact</a>
+    <button class="kbtn" id="open-k" type="button" aria-haspopup="dialog">Jump to… <small>Ctrl K</small></button>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="me-row">
+        <!-- TODO: swap the initials for your photo: <img src="photo.jpg" alt="Eric Joshua Morila"> -->
+        <div class="avatar disp" aria-hidden="true">EJ</div>
+        <span class="status">Open to internships</span>
+      </div>
+      <h1 class="disp">Eric Joshua Morila</h1>
+      <p class="lede">I’m an IT student on my way into cybersecurity. I build small labs, break them on purpose, and write down what I learn.</p>
+      <div class="socials">
+        <!-- TODO: replace with your real links -->
+        <a href="https://github.com/your-username" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/your-username" rel="noopener">LinkedIn</a>
+        <a href="https://tryhackme.com/p/your-username" rel="noopener">TryHackMe</a>
+      </div>
+      <div class="stats">
+        <div><b>5</b><span>projects and labs</span></div>
+        <div><b>10</b><span>OWASP categories studied</span></div>
+        <div><b>1</b><span>AWS network built</span></div>
+      </div>
+    </div>
+
+    <div class="cipher">
+      <h2 class="disp">Crack this message</h2>
+      <p class="hint">It’s a Caesar cipher. Slide the shift until the text makes sense.</p>
+      <output id="out" aria-live="polite"></output>
+      <label for="shift"><span>Shift</span><span id="shiftv">0</span></label>
+      <input type="range" id="shift" min="0" max="25" value="0">
+      <p id="win"></p>
+    </div>
+  </div>
+
+  <section id="projects">
+    <h2 class="sec disp">Projects</h2>
+    <p class="sub">Pick a node on the map to see what I built and what I learned.</p>
+    <div class="proj">
+      <div class="map">
+        <svg viewBox="0 0 640 440" role="group" aria-label="Project map. Select a project to read about it."><g id="links"></g><g id="nodes"></g></svg>
+        <p class="cap">Select a node to open a project.</p>
+      </div>
+      <article class="detail" id="detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section id="path">
+    <h2 class="sec disp">My path into security</h2>
+    <p class="sub">Where I am now and where I’m heading.</p>
+    <ol class="path">
+      <!-- TODO: edit to match your real plan -->
+      <li class="now"><b>Information security coursework</b><span class="when">Now</span><p>Studying web vulnerabilities, incident analysis and systems analysis, and turning each topic into a hands-on lab.</p></li>
+      <li><b>Hands-on practice</b><span class="when">Ongoing</span><p>TryHackMe rooms, DVWA exercises and AWS Educate labs to learn by doing.</p></li>
+      <li><b>Entry certifications</b><span class="when">Next</span><p>Working toward a beginner security certification and a first internship.</p></li>
+      <li><b>Security analyst role</b><span class="when">Goal</span><p>Monitoring, investigating and helping teams fix weaknesses before attackers find them.</p></li>
+    </ol>
+  </section>
+
+  <section id="toolkit">
+    <h2 class="sec disp">Toolkit</h2>
+    <p class="sub">What I use today.</p>
+    <ul class="chips">
+      <li>TryHackMe</li><li>DVWA</li><li>OWASP Top 10</li><li>AWS (VPC, EC2)</li><li>Lucid diagrams</li><li>Markdown</li><li>Git and GitHub</li>
+    </ul>
+  </section>
+
+  <section id="certs">
+    <h2 class="sec disp">Certifications</h2>
+    <p class="sub">None earned yet. These are the ones I’m aiming for.</p>
+    <ul class="grid3">
+      <!-- TODO: move a card to "Earned" with a verify link once you pass -->
+      <li class="card"><span class="pill">Planned</span><h3>CompTIA Security+</h3><p>Core security concepts and a recognized entry credential.</p></li>
+      <li class="card"><span class="pill">Planned</span><h3>ISC2 Certified in Cybersecurity</h3><p>A foundation in security principles and incident response.</p></li>
+      <li class="card"><span class="pill">Planned</span><h3>AWS Cloud Practitioner</h3><p>Cloud basics that support my networking labs.</p></li>
+    </ul>
+  </section>
+
+  <section id="writeups">
+    <h2 class="sec disp">Write-ups</h2>
+    <p class="sub">Notes I write to explain things simply.</p>
+    <ul class="grid3">
+      <!-- TODO: link each card to a real post -->
+      <li class="card"><span class="pill">Draft</span><h3>Deploying DVWA on TryHackMe</h3><p>A step-by-step walkthrough of getting a safe practice target running.</p></li>
+      <li class="card"><span class="pill">Draft</span><h3>Broken Access Control in plain words</h3><p>What it is, how it shows up, and how developers prevent it.</p></li>
+      <li class="card"><span class="pill">Draft</span><h3>My first AWS VPC</h3><p>Subnets, a web server and what I got wrong along the way.</p></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="disp">Let’s talk security.</h2>
+    <p>I’m looking for internships, study groups and people to learn with. Email is the fastest way to reach me.</p>
+    <ul>
+      <li><a href="mailto:your.email@example.com">Open mail app</a></li>
+      <li><button type="button" id="copy">Copy email</button></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">© <span id="yr"></span> Eric Joshua Morila</footer>
+
+<dialog id="k" aria-label="Jump to a section">
+  <input id="kq" type="search" placeholder="Jump to…" autocomplete="off" aria-label="Search sections">
+  <ul id="kl"></ul>
+</dialog>
+
+<script>
+const EMAIL="your.email@example.com"; /* TODO: your real email */
+
+/* Projects: edit to match your real work */
+const projects=[
+ {id:"vpc",label:"Lab-vpc",x:110,y:150,tag:"Cloud",title:"Lab-vpc: my first AWS network",text:"Built a Virtual Private Cloud in AWS from scratch and launched a web server inside it.",points:["10.0.0.0/16 VPC with a public subnet","EC2 instance (Web-Server2) reachable from the internet","Practiced in AWS Educate"]},
+ {id:"dvwa",label:"DVWA lab",x:530,y:150,tag:"Security",title:"DVWA: attacking a safe target",text:"Deployed the Damn Vulnerable Web Application through TryHackMe and worked through its common web flaws.",points:["Logged in and documented the dashboard","Mapped findings to the OWASP Top 10","Wrote up what each flaw means for developers"]},
+ {id:"clinic",label:"ClinicConnect",x:320,y:62,tag:"Systems analysis",title:"ClinicConnect: campus clinic appointments",text:"A mini capstone that plans an appointment system for a campus clinic, from actors to data flow.",points:["Identified the system’s actors","Drew a logical Level 0 data flow diagram","Defined how requests move between students and staff"]},
+ {id:"breach",label:"Breach case",x:150,y:360,tag:"Analysis",title:"Breach case study: PH-01",text:"An essay analyzing a real data breach at a Philippine food company: what happened and what should have prevented it.",points:["Traced the incident’s causes","Linked failures to security controls","Recommended fixes in plain language"]},
+ {id:"pks",label:"Knowledge system",x:490,y:360,tag:"Documentation",title:"Personal Knowledge System",text:"A Markdown knowledge base built from my course notes, organized so I can find and reuse what I learn.",points:["Notes structured by topic","Plain Markdown, portable anywhere","Packaged as one zip for submission"]}
+];
+const C={x:320,y:220},NS="http://www.w3.org/2000/svg";
+const links=document.getElementById("links"),nodes=document.getElementById("nodes"),detail=document.getElementById("detail");
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+projects.forEach((p,i)=>{el("line",{x1:C.x,y1:C.y,x2:p.x,y2:p.y,class:"link"},links).style.animationDelay=(i*.12)+"s"});
+const me=el("g",{class:"node me",role:"img","aria-label":"Eric"},nodes);
+el("circle",{class:"dot",cx:C.x,cy:C.y,r:46},me);
+el("text",{x:C.x,y:C.y+5,"text-anchor":"middle"},me).textContent="Eric";
+const els={};
+projects.forEach(p=>{
+ const g=el("g",{class:"node",tabindex:"0",role:"button","aria-label":"Open project: "+p.label},nodes);
+ el("circle",{class:"dot",cx:p.x,cy:p.y,r:15},g);
+ el("circle",{cx:p.x,cy:p.y,r:32,fill:"transparent"},g);
+ el("text",{x:p.x,y:p.y+(p.y<C.y?-26:36),"text-anchor":"middle"},g).textContent=p.label;
+ g.addEventListener("click",()=>show(p.id));
+ g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(p.id)}});
+ els[p.id]=g;
+});
+function show(id){
+ const p=projects.find(x=>x.id===id);
+ Object.values(els).forEach(g=>g.classList.remove("on"));els[id].classList.add("on");
+ detail.innerHTML=`<h3>${p.title}</h3><span class="tag">${p.tag}</span><p>${p.text}</p><ul>${p.points.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+}
+show("vpc");
+
+/* Caesar cipher: the secret is "Hi, I’m Eric. Welcome!" shifted by 3 */
+const cipherText="Kl, L’p Hulf. Zhofrph!",out=document.getElementById("out"),sh=document.getElementById("shift"),shv=document.getElementById("shiftv"),win=document.getElementById("win");
+function dec(t,s){return t.replace(/[a-z]/gi,c=>{const b=c<="Z"?65:97;return String.fromCharCode((c.charCodeAt(0)-b-s+26)%26+b)})}
+function upd(){const s=+sh.value;shv.textContent=s;out.textContent=dec(cipherText,s);win.textContent=s===3?"Cracked. Nice work, and welcome to my site.":""}
+sh.addEventListener("input",upd);upd();
+
+/* Command palette */
+const k=document.getElementById("k"),kq=document.getElementById("kq"),kl=document.getElementById("kl");
+const items=[["Projects","#projects"],["My path into security","#path"],["Toolkit","#toolkit"],["Certifications","#certs"],["Write-ups","#writeups"],["Contact","#contact"],["Copy email","copy"]];
+function doCopy(btn){
+ const done=()=>{if(btn){const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1600)}};
+ try{navigator.clipboard.writeText(EMAIL).then(done,()=>{})}catch(e){}
+}
+function pick(v){k.close();if(v==="copy")doCopy(document.getElementById("copy"));else location.hash=v}
+function render(){
+ const q=kq.value.trim().toLowerCase();kl.innerHTML="";
+ items.filter(i=>i[0].toLowerCase().includes(q)).forEach(i=>{
+  const li=document.createElement("li"),b=document.createElement("button");
+  b.type="button";b.textContent=i[0];b.onclick=()=>pick(i[1]);li.appendChild(b);kl.appendChild(li);
+ });
+}
+function openK(){kq.value="";render();k.showModal();kq.focus()}
+kq.addEventListener("input",render);
+kq.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=kl.querySelector("button");if(b)b.click()}if(e.key==="ArrowDown"){const b=kl.querySelector("button");if(b){e.preventDefault();b.focus()}}});
+document.getElementById("open-k").onclick=openK;
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();k.open?k.close():openK()}});
+k.addEventListener("click",e=>{if(e.target===k)k.close()});
+document.getElementById("copy").onclick=function(){doCopy(this)};
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
