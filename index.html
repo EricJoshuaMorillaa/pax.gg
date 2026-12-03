@@ -152,7 +152,7 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
         <a href="https://tryhackme.com/p/ericmorilla14" rel="noopener">TryHackMe</a>
       </div>
       <div class="stats">
-        <div><b>5</b><span>projects and labs</span></div>
+        <div><b>3</b><span>projects built</span></div>
         <div><b>10</b><span>OWASP categories studied</span></div>
         <div><b>1</b><span>AWS network built</span></div>
       </div>
@@ -246,14 +246,15 @@ const EMAIL="your.email@example.com"; /* TODO: your real email */
 
 /* Projects: edit to match your real work */
 const projects=[
- {id:"vpc",label:"Lab-vpc",x:110,y:150,tag:"Cloud",title:"Lab-vpc: my first AWS network",text:"Built a Virtual Private Cloud in AWS from scratch and launched a web server inside it.",points:["10.0.0.0/16 VPC with a public subnet","EC2 instance (Web-Server2) reachable from the internet","Practiced in AWS Educate"]},
- {id:"dvwa",label:"DVWA lab",x:530,y:150,tag:"Security",title:"DVWA: attacking a safe target",text:"Deployed the Damn Vulnerable Web Application through TryHackMe and worked through its common web flaws.",points:["Logged in and documented the dashboard","Mapped findings to the OWASP Top 10","Wrote up what each flaw means for developers"]},
- {id:"clinic",label:"ClinicConnect",x:320,y:62,tag:"Systems analysis",title:"ClinicConnect: campus clinic appointments",text:"A mini capstone that plans an appointment system for a campus clinic, from actors to data flow.",points:["Identified the system’s actors","Drew a logical Level 0 data flow diagram","Defined how requests move between students and staff"]},
- {id:"breach",label:"Breach case",x:150,y:360,tag:"Analysis",title:"Breach case study: PH-01",text:"An essay analyzing a real data breach at a Philippine food company: what happened and what should have prevented it.",points:["Traced the incident’s causes","Linked failures to security controls","Recommended fixes in plain language"]},
- {id:"pks",label:"Knowledge system",x:490,y:360,tag:"Documentation",title:"Personal Knowledge System",text:"A Markdown knowledge base built from my course notes, organized so I can find and reuse what I learn.",points:["Notes structured by topic","Plain Markdown, portable anywhere","Packaged as one zip for submission"]}
+ {id:"clinic",label:"Clinic System",x:320,y:70,tag:"Mini capstone",title:"Clinic Appointment and Health Record System",text:"My mini capstone: a system that lets students book clinic appointments and keeps their health records organized.",points:["Defined the system’s actors and their roles","Mapped how data moves with a Level 0 data flow diagram","Planned appointment booking and record keeping in one system"]},
+ {id:"pc",label:"PC Build System",x:130,y:340,tag:"UI/UX",title:"PC Build System with UI/UX",text:"A PC building system where the interface and user experience were designed with the user in mind.",points:["Designed screens so users can choose and review parts","Focused on a clear, easy-to-follow user flow","Combined system logic with UI/UX design"]},
+ {id:"library",label:"NEU Library",x:510,y:340,tag:"Information system",title:"NEU Library System",text:"A library system built for NEU to manage books and the people who borrow them.",points:["Organizes books and borrowing in one place","Designed around what students and librarians need","Practiced systems analysis and design on a real campus use case"]}
 ];
+
 /* Preview art: built-in blueprint sketches. To use a real screenshot, add img:"images/your-file.png" to a project above. */
 const art=k=>{const L='stroke="#0F2B46" stroke-width="3"',S={
+ pc:`<rect x="40" y="30" width="170" height="110" rx="8" fill="#fff" ${L}/><rect x="56" y="46" width="138" height="78" rx="4" fill="#E8F0F4"/><rect x="70" y="60" width="70" height="12" rx="4" fill="#E8541E"/><rect x="70" y="82" width="104" height="8" rx="4" fill="#4F7396"/><path d="M125 140v26M95 168h60" ${L}/><rect x="230" y="50" width="56" height="116" rx="6" fill="#fff" ${L}/><circle cx="258" cy="76" r="10" fill="#E8541E"/><path d="M242 112h32M242 128h32" ${L}/>`,
+ book:`<path d="M160 52c-30-16-70-16-110 0v110c40-16 80-16 110 0 30-16 70-16 110 0V52c-40-16-80-16-110 0z" fill="#fff" ${L}/><path d="M160 52v110" ${L}/><path d="M76 80h56M76 100h56M188 80h56M188 100h56" stroke="#4F7396" stroke-width="4" stroke-linecap="round"/><rect x="188" y="120" width="40" height="12" rx="6" fill="#E8541E"/>`,
  vpc:`<rect x="20" y="20" width="280" height="160" rx="14" fill="none" ${L} stroke-dasharray="8 6"/><rect x="50" y="52" width="130" height="96" rx="8" fill="#fff" ${L}/><rect x="72" y="76" width="86" height="18" rx="4" fill="#E8541E"/><rect x="72" y="104" width="86" height="18" rx="4" fill="#4F7396"/><path d="M180 100h70" ${L}/><circle cx="262" cy="100" r="14" fill="#0F2B46"/>`,
  dvwa:`<rect x="30" y="24" width="260" height="152" rx="10" fill="#fff" ${L}/><path d="M30 52h260" ${L}/><circle cx="48" cy="38" r="5" fill="#E8541E"/><rect x="60" y="76" width="140" height="16" rx="4" fill="#E8F0F4" ${L}/><rect x="60" y="104" width="140" height="16" rx="4" fill="#E8F0F4" ${L}/><rect x="60" y="136" width="64" height="22" rx="11" fill="#E8541E"/><path d="M236 92l16 16m0-16l-16 16" stroke="#E8541E" stroke-width="5" stroke-linecap="round"/>`,
  clinic:`<rect x="20" y="76" width="56" height="48" rx="4" fill="#fff" ${L}/><rect x="244" y="76" width="56" height="48" rx="4" fill="#fff" ${L}/><circle cx="160" cy="100" r="46" fill="#E8541E" ${L}/><path d="M76 100h38M206 100h38" ${L}/><path d="M104 92l10 8-10 8M234 92l10 8-10 8" fill="none" ${L}/>`,
@@ -261,7 +262,7 @@ const art=k=>{const L='stroke="#0F2B46" stroke-width="3"',S={
  docs:`<rect x="70" y="40" width="130" height="120" rx="8" fill="#4F7396" ${L}/><rect x="95" y="28" width="130" height="120" rx="8" fill="#fff" ${L}/><path d="M115 58h90M115 78h90M115 98h60" stroke="#0F2B46" stroke-width="4" stroke-linecap="round"/><rect x="115" y="114" width="40" height="12" rx="6" fill="#E8541E"/>`,
  lock:`<rect x="110" y="86" width="100" height="76" rx="10" fill="#fff" stroke="#0F2B46" stroke-width="4"/><path d="M130 86V64a30 30 0 0 1 60 0v22" fill="none" stroke="#0F2B46" stroke-width="4"/><circle cx="160" cy="118" r="9" fill="#E8541E"/><path d="M160 124v16" stroke="#E8541E" stroke-width="5"/>`};
  return"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#E8F0F4"/>${S[k]}</svg>`)};
-const artMap={vpc:"vpc",dvwa:"dvwa",clinic:"clinic",breach:"shield",pks:"docs"};
+const artMap={clinic:"clinic",pc:"pc",library:"book"};
 projects.forEach(p=>{p.img=p.img||art(artMap[p.id])});
 const C={x:320,y:220},NS="http://www.w3.org/2000/svg";
 const links=document.getElementById("links"),nodes=document.getElementById("nodes"),detail=document.getElementById("detail");
