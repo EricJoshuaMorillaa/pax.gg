@@ -108,6 +108,11 @@ dialog ul{list-style:none;padding:8px;max-height:50vh;overflow:auto}
 dialog li button{width:100%;text-align:left;font:inherit;padding:10px 14px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--ink)}
 dialog li button:hover,dialog li button:focus-visible{background:var(--ink);color:var(--white);outline:none}
 
+.node{touch-action:none}
+.node:not(.me) .dot{transform-box:fill-box;transform-origin:center;transition:fill .15s,transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.node:not(.me):hover .dot,.node:not(.me).on .dot{transform:scale(1.3)}
+.link.hot,.link.on{stroke:var(--signal);stroke-width:3}
+@media (prefers-reduced-motion:no-preference){.link.on{animation:dash .9s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}}
 .rows{list-style:none;margin-top:40px;border-bottom:1px solid rgba(15,43,70,.25)}
 .row{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid rgba(15,43,70,.25);padding:20px 10px;cursor:pointer;transition:background .15s,padding-left .2s}
 .row:hover,.row:focus-visible{background:var(--white);padding-left:24px}
@@ -174,7 +179,7 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
     <div class="proj">
       <div class="map">
         <svg viewBox="0 0 640 440" role="group" aria-label="Project map. Select a project to read about it."><g id="links"></g><g id="nodes"></g></svg>
-        <p class="cap">Select a node to open a project.</p>
+        <p class="cap">Click a node to open it, or drag one and let go.</p>
       </div>
       <article class="detail" id="detail" aria-live="polite"></article>
     </div>
@@ -227,7 +232,7 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
     <h2 class="disp">Let’s talk security.</h2>
     <p>I’m looking for internships, study groups and people to learn with. Email is the fastest way to reach me.</p>
     <ul>
-      <li><a href="mailto:ericmorilla14@gmail.com">Open mail app</a></li>
+      <li><a href="mailto:your.email@example.com">Open mail app</a></li>
       <li><button type="button" id="copy">Copy email</button></li>
     </ul>
   </section>
@@ -242,7 +247,7 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
 </dialog>
 
 <script>
-const EMAIL="ericmorilla14@gmail.com";
+const EMAIL="your.email@example.com"; /* TODO: your real email */
 
 /* Projects: edit to match your real work */
 const projects=[
@@ -267,7 +272,7 @@ projects.forEach(p=>{p.img=p.img||art(artMap[p.id])});
 const C={x:320,y:220},NS="http://www.w3.org/2000/svg";
 const links=document.getElementById("links"),nodes=document.getElementById("nodes"),detail=document.getElementById("detail");
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-projects.forEach((p,i)=>{el("line",{x1:C.x,y1:C.y,x2:p.x,y2:p.y,class:"link"},links).style.animationDelay=(i*.12)+"s"});
+projects.forEach((p,i)=>{p.dx=p.dy=p.vx=p.vy=p.tx=p.ty=0;p.line=el("line",{x1:C.x,y1:C.y,x2:p.x,y2:p.y,class:"link"},links);p.line.style.animationDelay=(i*.12)+"s"});
 const me=el("g",{class:"node me",role:"img","aria-label":"Eric"},nodes);
 el("circle",{class:"dot",cx:C.x,cy:C.y,r:46},me);
 el("text",{x:C.x,y:C.y+5,"text-anchor":"middle"},me).textContent="Eric";
@@ -277,16 +282,23 @@ projects.forEach(p=>{
  el("circle",{class:"dot",cx:p.x,cy:p.y,r:15},g);
  el("circle",{cx:p.x,cy:p.y,r:32,fill:"transparent"},g);
  el("text",{x:p.x,y:p.y+(p.y<C.y?-26:36),"text-anchor":"middle"},g).textContent=p.label;
- g.addEventListener("click",()=>show(p.id));
+ p.g=g;
+ let sx=0,sy=0,drag=false,moved=false;
+ g.addEventListener("pointerdown",e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;p.held=true;g.setPointerCapture(e.pointerId)});
+ g.addEventListener("pointermove",e=>{if(!drag)return;const k=640/g.ownerSVGElement.getBoundingClientRect().width,dx=(e.clientX-sx)*k,dy=(e.clientY-sy)*k;if(Math.hypot(dx,dy)>4)moved=true;if(moved){p.tx=dx;p.ty=dy}});
+ g.addEventListener("pointerup",()=>{if(!drag)return;drag=false;p.held=false;p.tx=p.ty=0;if(!moved)show(p.id)});
+ g.addEventListener("pointercancel",()=>{drag=false;p.held=false;p.tx=p.ty=0});
+ g.addEventListener("pointerenter",()=>p.line.classList.add("hot"));
+ g.addEventListener("pointerleave",()=>p.line.classList.remove("hot"));
  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(p.id)}});
  els[p.id]=g;g.dataset.src=p.img;
 });
 function show(id){
  const p=projects.find(x=>x.id===id);
- Object.values(els).forEach(g=>g.classList.remove("on"));els[id].classList.add("on");
+ Object.values(els).forEach(g=>g.classList.remove("on"));els[id].classList.add("on");projects.forEach(q=>{q.on=q.id===id;q.line.classList.toggle("on",q.on)});
  detail.innerHTML=`<h3>${p.title}</h3><span class="tag">${p.tag}</span><p>${p.text}</p><ul>${p.points.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 }
-show("vpc");
+show(projects[0].id);
 const rows=document.getElementById("rows");
 projects.forEach(p=>{
  const li=document.createElement("li"),b=document.createElement("button");
@@ -295,6 +307,22 @@ projects.forEach(p=>{
  b.onclick=()=>{show(p.id);detail.scrollIntoView({behavior:"smooth",block:"nearest"})};
  li.appendChild(b);rows.appendChild(li);
 });
+
+/* Interactive map: nodes can be dragged and spring back, links light up, and a data packet travels to the open project */
+const pk=el("circle",{r:5,fill:"#E8541E",stroke:"#0F2B46","stroke-width":2,"pointer-events":"none"},nodes.ownerSVGElement);
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(still)pk.setAttribute("opacity","0");
+(function frame(ts){
+ projects.forEach(p=>{
+  if(still){p.dx=p.tx;p.dy=p.ty}
+  else{const k=p.held?.3:.14,d=p.held?.5:.78;p.vx=(p.vx+(p.tx-p.dx)*k)*d;p.vy=(p.vy+(p.ty-p.dy)*k)*d;p.dx+=p.vx;p.dy+=p.vy}
+  const nx=Math.max(24,Math.min(616,p.x+p.dx)),ny=Math.max(24,Math.min(416,p.y+p.dy));
+  p.g.setAttribute("transform",`translate(${nx-p.x} ${ny-p.y})`);
+  p.line.setAttribute("x2",nx);p.line.setAttribute("y2",ny);
+  if(p.on&&!still){const u=(ts/1400)%1;pk.setAttribute("cx",C.x+(nx-C.x)*u);pk.setAttribute("cy",C.y+(ny-C.y)*u)}
+ });
+ requestAnimationFrame(frame);
+})(0);
 
 /* Caesar cipher: the secret is "Hi, I’m Eric. Welcome!" shifted by 3 */
 const cipherText="Kl, L’p Hulf. Zhofrph!",out=document.getElementById("out"),sh=document.getElementById("shift"),shv=document.getElementById("shiftv"),win=document.getElementById("win");
