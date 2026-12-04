@@ -93,13 +93,20 @@ section{padding:0 0 76px}
 .card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;line-height:1.15;margin-bottom:8px}
 .card .pill{display:inline-block;margin-bottom:10px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:.8rem;font-weight:600}
 
-.contact{background:var(--signal);color:var(--white);border-radius:18px;padding:44px 32px}
+.contact{background:var(--signal);color:var(--white);border-radius:18px;padding:44px 32px;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
 .contact h2{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1}
-.contact p{margin-top:12px;max-width:48ch}
-.contact ul{list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
-.contact a,.contact button{font:inherit;font-weight:600;display:inline-block;background:var(--ink);color:var(--white);padding:10px 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
-.contact a:hover,.contact button:hover{background:var(--white);color:var(--ink)}
-footer{padding:0 0 40px;font-size:.9rem;color:var(--mid)}
+.contact p{margin-top:14px;max-width:44ch}
+.channels{list-style:none;display:grid;gap:12px}
+.chan{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:14px;background:var(--white);color:var(--ink);border-radius:14px;padding:14px 18px;text-decoration:none}
+a.chan:hover{background:var(--ink);color:var(--white)}
+.c-label{font-size:.85rem;font-weight:600;color:var(--mid)}
+a.chan:hover .c-label{color:#9FB6CC}
+.c-val{font-weight:600;overflow-wrap:anywhere;text-decoration:none}
+a.c-val:hover{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:4px}
+.chan button{font:inherit;font-weight:600;background:var(--ink);color:var(--white);border:0;border-radius:999px;padding:6px 16px;cursor:pointer}
+.chan button:hover{background:var(--signal)}
+@media (max-width:860px){.contact{grid-template-columns:1fr}.chan{grid-template-columns:72px 1fr auto}}
+footer{padding:28px 0 40px;font-size:.9rem;color:var(--mid)}
 
 dialog{margin:12vh auto auto;width:min(520px,92vw);border:2px solid var(--ink);border-radius:18px;padding:0;background:var(--white);color:var(--ink)}
 dialog::backdrop{background:rgba(15,43,70,.5)}
@@ -229,11 +236,15 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
   </section>
 
   <section class="contact" id="contact">
-    <h2 class="disp">Let’s talk security.</h2>
-    <p>I’m looking for internships, study groups and people to learn with. Email is the fastest way to reach me.</p>
-    <ul>
-      <li><a href="mailto:your.email@example.com">Open mail app</a></li>
-      <li><button type="button" id="copy">Copy email</button></li>
+    <div>
+      <h2 class="disp">How to reach me</h2>
+      <p>I’m looking for internships, study groups and people to learn with. Pick whichever channel suits you. Email is best for opportunities.</p>
+    </div>
+    <ul class="channels">
+      <li class="chan"><span class="c-label">Email</span><a class="c-val" id="mail" href="#contact"></a><button type="button" id="copy">Copy</button></li>
+      <li><a class="chan" href="https://www.linkedin.com/in/eric-joshua-morilla-04633940a" rel="noopener"><span class="c-label">LinkedIn</span><span class="c-val">Eric Joshua Morila</span><span aria-hidden="true">↗</span></a></li>
+      <li><a class="chan" href="https://github.com/EricJoshuaMorillaa" rel="noopener"><span class="c-label">GitHub</span><span class="c-val">@EricJoshuaMorillaa</span><span aria-hidden="true">↗</span></a></li>
+      <li><a class="chan" href="https://tryhackme.com/p/ericmorilla14" rel="noopener"><span class="c-label">TryHackMe</span><span class="c-val">ericmorilla14</span><span aria-hidden="true">↗</span></a></li>
     </ul>
   </section>
 </main>
@@ -247,7 +258,8 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
 </dialog>
 
 <script>
-const EMAIL="your.email@example.com"; /* TODO: your real email */
+const EMAIL="your.email@example.com"; /* TODO: your real email. This is the only place to change it. */
+const mail=document.getElementById("mail");mail.href="mailto:"+EMAIL;mail.textContent=EMAIL;
 
 /* Projects: edit to match your real work */
 const projects=[
