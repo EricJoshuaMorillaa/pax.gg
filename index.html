@@ -170,14 +170,14 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
   <div class="hero">
     <div>
       <div class="me-row">
-        <!-- TODO: swap the initials for your photo: <img src="photo.jpg" alt="Eric Joshua Morila"> -->
+        
         <div class="avatar"><img src="24-13053-709 (1) (2).jpg" alt="Eric Joshua Morila"></div>
         <span class="status">Open to internships</span>
       </div>
       <h1 class="disp">Eric Joshua Morila</h1>
       <p class="lede">I’m an IT student on my way into cybersecurity. I build small labs, break them on purpose, and write down what I learn.</p>
       <div class="socials">
-        <!-- TODO: replace with your real links -->
+        
         <a href="https://github.com/EricJoshuaMorillaa" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/eric-joshua-morilla-04633940a" rel="noopener">LinkedIn</a>
         <a href="https://tryhackme.com/p/ericmorilla14" rel="noopener">TryHackMe</a>
@@ -216,7 +216,7 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
     <h2 class="sec disp">My path into security</h2>
     <p class="sub">Where I am now and where I’m heading.</p>
     <ol class="path">
-      <!-- TODO: edit to match your real plan -->
+      
       <li class="now"><b>Information security coursework</b><span class="when">Now</span><p>Studying web vulnerabilities, incident analysis and systems analysis, and turning each topic into a hands-on lab.</p></li>
       <li><b>Hands-on practice</b><span class="when">Ongoing</span><p>TryHackMe rooms, DVWA exercises and AWS Educate labs to learn by doing.</p></li>
       <li><b>Entry certifications</b><span class="when">Next</span><p>Working toward a beginner security certification and a first internship.</p></li>
@@ -236,7 +236,7 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
     <h2 class="sec disp">Certifications</h2>
     <p class="sub">None earned yet. These are the ones I’m aiming for.</p>
     <ul class="grid3">
-      <!-- TODO: move a card to "Earned" with a verify link once you pass -->
+      
       <li class="card"><span class="pill">Planned</span><h3>CompTIA Security+</h3><p>Core security concepts and a recognized entry credential.</p></li>
       <li class="card"><span class="pill">Planned</span><h3>ISC2 Certified in Cybersecurity</h3><p>A foundation in security principles and incident response.</p></li>
       <li class="card"><span class="pill">Planned</span><h3>AWS Cloud Practitioner</h3><p>Cloud basics that support my networking labs.</p></li>
@@ -247,7 +247,7 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
     <h2 class="sec disp">Write-ups</h2>
     <p class="sub">Notes I write to explain things simply.</p>
     <ul class="grid3">
-      <!-- TODO: link each card to a real post -->
+     
       <li class="card" data-peek="dvwa"><span class="pill">Draft</span><h3>Deploying DVWA on TryHackMe</h3><p>A step-by-step walkthrough of getting a safe practice target running.</p></li>
       <li class="card" data-peek="lock"><span class="pill">Draft</span><h3>Broken Access Control in plain words</h3><p>What it is, how it shows up, and how developers prevent it.</p></li>
       <li class="card" data-peek="vpc"><span class="pill">Draft</span><h3>My first AWS VPC</h3><p>Subnets, a web server and what I got wrong along the way.</p></li>
@@ -262,8 +262,6 @@ dialog li button:hover,dialog li button:focus-visible{background:var(--ink);colo
     <ul class="channels">
       <li class="chan"><span class="c-label">Email</span><a class="c-val" id="mail" href="#contact"></a><button type="button" id="copy">Copy</button></li>
       <li><a class="chan" href="https://www.linkedin.com/in/eric-joshua-morilla-04633940a" rel="noopener"><span class="c-label">LinkedIn</span><span class="c-val">Eric Joshua Morila</span><span aria-hidden="true">↗</span></a></li>
-      <li><a class="chan" href="https://github.com/EricJoshuaMorillaa" rel="noopener"><span class="c-label">GitHub</span><span class="c-val">@EricJoshuaMorillaa</span><span aria-hidden="true">↗</span></a></li>
-      <li><a class="chan" href="https://tryhackme.com/p/ericmorilla14" rel="noopener"><span class="c-label">TryHackMe</span><span class="c-val">ericmorilla14</span><span aria-hidden="true">↗</span></a></li>
     </ul>
   </section>
 </main>
@@ -287,7 +285,7 @@ const projects=[
  {id:"library",label:"NEU Library",x:510,y:340,tag:"Information system",title:"NEU Library System",text:"A library system built for NEU to manage books and the people who borrow them.",points:["Organizes books and borrowing in one place","Designed around what students and librarians need","Practiced systems analysis and design on a real campus use case"]}
 ];
 
-/* Preview art: built-in blueprint sketches. To use a real screenshot, add img:"images/your-file.png" to a project above. */
+
 const art=k=>{const L='stroke="#0F2B46" stroke-width="3"',S={
  pc:`<rect x="40" y="30" width="170" height="110" rx="8" fill="#fff" ${L}/><rect x="56" y="46" width="138" height="78" rx="4" fill="#E8F0F4"/><rect x="70" y="60" width="70" height="12" rx="4" fill="#E8541E"/><rect x="70" y="82" width="104" height="8" rx="4" fill="#4F7396"/><path d="M125 140v26M95 168h60" ${L}/><rect x="230" y="50" width="56" height="116" rx="6" fill="#fff" ${L}/><circle cx="258" cy="76" r="10" fill="#E8541E"/><path d="M242 112h32M242 128h32" ${L}/>`,
  book:`<path d="M160 52c-30-16-70-16-110 0v110c40-16 80-16 110 0 30-16 70-16 110 0V52c-40-16-80-16-110 0z" fill="#fff" ${L}/><path d="M160 52v110" ${L}/><path d="M76 80h56M76 100h56M188 80h56M188 100h56" stroke="#4F7396" stroke-width="4" stroke-linecap="round"/><rect x="188" y="120" width="40" height="12" rx="6" fill="#E8541E"/>`,
@@ -339,7 +337,7 @@ projects.forEach(p=>{
  li.appendChild(b);rows.appendChild(li);
 });
 
-/* Interactive map: nodes can be dragged and spring back, links light up, and a data packet travels to the open project */
+
 const pk=el("circle",{r:5,fill:"#E8541E",stroke:"#0F2B46","stroke-width":2,"pointer-events":"none"},nodes.ownerSVGElement);
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 if(still)pk.setAttribute("opacity","0");
@@ -355,19 +353,19 @@ if(still)pk.setAttribute("opacity","0");
  requestAnimationFrame(frame);
 })(0);
 
-/* Caesar cipher: the secret is "Hi, I’m Eric. Welcome!" shifted by 3 */
+
 const cipherText="Kl, L’p Hulf. Zhofrph!",out=document.getElementById("out"),sh=document.getElementById("shift"),shv=document.getElementById("shiftv"),win=document.getElementById("win");
 function dec(t,s){return t.replace(/[a-z]/gi,c=>{const b=c<="Z"?65:97;return String.fromCharCode((c.charCodeAt(0)-b-s+26)%26+b)})}
 function upd(){const s=+sh.value;shv.textContent=s;out.textContent=dec(cipherText,s);win.textContent=s===3?"Cracked. Nice work, and welcome to my site.":""}
 sh.addEventListener("input",upd);upd();
 
-/* Day / night toggle (remembers the choice) */
+
 const tbtn=document.getElementById("theme"),root=document.documentElement,tmeta=document.querySelector('meta[name="theme-color"]');
 function paint(){const d=root.dataset.theme==="dark";tbtn.setAttribute("aria-pressed",d);tbtn.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");tbtn.title=d?"Light mode":"Dark mode";tmeta.content=d?"#0A1724":"#E8F0F4"}
 tbtn.onclick=()=>{root.classList.add("tt");root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}paint();setTimeout(()=>root.classList.remove("tt"),450)};
 paint();
 
-/* Command palette */
+
 const k=document.getElementById("k"),kq=document.getElementById("kq"),kl=document.getElementById("kl");
 const items=[["Projects","#projects"],["My path into security","#path"],["Toolkit","#toolkit"],["Certifications","#certs"],["Write-ups","#writeups"],["Contact","#contact"],["Copy email","copy"],["Switch day / night mode","theme"]];
 function doCopy(btn){
@@ -389,7 +387,7 @@ document.getElementById("open-k").onclick=openK;
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();k.open?k.close():openK()}});
 k.addEventListener("click",e=>{if(e.target===k)k.close()});
 document.getElementById("copy").onclick=function(){doCopy(this)};
-/* Floating preview: eases after the cursor with lerp + velocity tilt. Plain rAF writes straight to the DOM, so no re-renders. */
+
 (()=>{
  const mq=matchMedia("(min-width:768px) and (hover:hover) and (pointer:fine)");
  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
